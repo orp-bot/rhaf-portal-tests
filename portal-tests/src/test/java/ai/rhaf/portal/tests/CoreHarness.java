@@ -134,9 +134,13 @@ final class CoreHarness implements AutoCloseable {
     }
 
     void restartCore() throws IOException, InterruptedException {
+        restartCore(Map.of());
+    }
+
+    void restartCore(Map<String, String> environment) throws IOException, InterruptedException {
         core.stop();
         core = null;
-        startCore();
+        startCore(environment);
     }
 
     URI management(String path) {
